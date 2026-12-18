@@ -39,8 +39,8 @@ export const LogText = ({ text, color }) => {
   });
 };
 
-export const LogRow = ({ type, badge, color, timestamp, message, repeat_count, is_hidden }) => {
-  const lines = app_util.parse_lines(message);
+export const LogRow = react.memo(({ type, badge, color, timestamp, message, repeat_count, is_hidden }) => {
+  const lines = react.useMemo(() => app_util.parse_lines(message), [message]);
   const is_multiline = lines.length > 1;
   return (
     <div
@@ -61,4 +61,4 @@ export const LogRow = ({ type, badge, color, timestamp, message, repeat_count, i
       )}
     </div>
   );
-};
+});

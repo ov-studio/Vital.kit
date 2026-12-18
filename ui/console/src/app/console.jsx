@@ -29,7 +29,10 @@ export const Console = () => {
   const pinned_ref = react.useRef(true);
   const last_scroll_top_ref = react.useRef(0);
   const scroll_idle_ref = react.useRef(null);
-  const raf_ref = react.useRef(null);
+  const logs_ref = react.useRef([]);
+  const pending_ref = react.useRef([]);
+  const flush_timer_ref = react.useRef(null);
+  const log_id_ref = react.useRef(0);
 
   // add_log only accepts types present in seed_meta, so seed_meta is the full set of levels.
   const level_types = react.useMemo(
@@ -48,6 +51,12 @@ export const Console = () => {
     logs.forEach(log => { counts[log.type]++; });
     return counts;
   }, [logs, level_types]);
+
+  // Hidden (filtered-out) rows are not rendered at all, instead of staying in the DOM as display:none.
+  const visible_logs = react.useMemo(
+    () => logs.filter(log => active_filters.has(log.type)),
+    [logs, active_filters]
+  );
 
   const total_count = react.useMemo(() => Object.values(log_counts).reduce((s, c) => s + c, 0), [log_counts]);
 
@@ -74,52 +83,73 @@ export const Console = () => {
     if (e.button === 1 || clicked_scrollbar) pinned_ref.current = false;
   }, []);
 
-  const add_log = react.useCallback((entry, meta) => {
-    if (!entry.mode || !entry.message) return;
-    const resolved = meta?.[entry.mode];
-    if (!resolved) return;
+  // Incoming logs are queued and applied in ONE state update per flush. A flood of prints
+  // (hundreds per second) therefore costs a single re-render per flush instead of one per log.
+  const flush_logs = react.useCallback(() => {
+    flush_timer_ref.current = null;
+    const batch = pending_ref.current;
+    if (!batch.length) return;
+    pending_ref.current = [];
 
-    const ts = entry.timestamp || new Date().toTimeString().slice(0, 8);
     const now = Date.now();
-    const key = `${entry.mode}:${entry.message}`;
-    for (const [k, e] of group_map_ref.current)
-      if (now >= e.expires_at) group_map_ref.current.delete(k);
+    const groups = group_map_ref.current;
+    for (const [k, g] of groups)
+      if (now >= g.expires_at) groups.delete(k);
 
-    const existing = group_map_ref.current.get(key);
-    if (existing) {
-      existing.count++;
-      existing.expires_at = now + app_config.LOG_DEBOUNCE;
-      existing.timestamp = ts;
-      set_logs(prev => prev.map(log =>
-        log.id === existing.id ? { ...log, repeat_count: existing.count, timestamp: ts } : log
-      ));
-    }
-    else {
-      const new_log = {
-        id: Date.now() + Math.random(),
-        type: entry.mode,
-        message: entry.message,
-        timestamp: ts,
-        repeat_count: 1
-      };
-      group_map_ref.current.set(key, { id: new_log.id, count: 1, expires_at: now + app_config.LOG_DEBOUNCE, timestamp: ts });
-      set_logs(prev => {
-        const updated = [...prev, new_log];
-        if (updated.length > app_config.LOG_LIMIT) {
-          const overflow = updated.length - app_config.LOG_LIMIT;
-          const dropped_ids = new Set(updated.slice(0, overflow).map(l => l.id));
-          for (const [k, e] of group_map_ref.current)
-            if (dropped_ids.has(e.id)) group_map_ref.current.delete(k);
-          return updated.slice(overflow);
+    const next = logs_ref.current.slice();
+    for (const { mode, message, ts } of batch) {
+      const key = `${mode}:${message}`;
+      const existing = groups.get(key);
+      if (existing) {
+        existing.count++;
+        existing.expires_at = now + app_config.LOG_DEBOUNCE;
+        const idx = next.lastIndexOf(existing.log);
+        if (idx !== -1) {
+          const updated = { ...existing.log, repeat_count: existing.count, timestamp: ts };
+          next[idx] = updated;
+          existing.log = updated;
         }
-        return updated;
-      });
+      }
+      else {
+        const new_log = { id: ++log_id_ref.current, type: mode, message, timestamp: ts, repeat_count: 1 };
+        next.push(new_log);
+        groups.set(key, { log: new_log, count: 1, expires_at: now + app_config.LOG_DEBOUNCE });
+      }
     }
+
+    if (next.length > app_config.LOG_LIMIT) {
+      const dropped = new Set(next.splice(0, next.length - app_config.LOG_LIMIT));
+      for (const [k, g] of groups)
+        if (dropped.has(g.log)) groups.delete(k);
+    }
+
+    logs_ref.current = next;
+    set_logs(next);
   }, []);
 
+  const add_log = react.useCallback((entry, meta) => {
+    if (!entry.mode || !entry.message) return;
+    if (!meta?.[entry.mode]) return;
+
+    pending_ref.current.push({
+      mode: entry.mode,
+      message: entry.message,
+      ts: entry.timestamp || new Date().toTimeString().slice(0, 8)
+    });
+    // setTimeout (not rAF) so logs still flush while the webview is hidden.
+    if (flush_timer_ref.current === null) flush_timer_ref.current = setTimeout(flush_logs, 33);
+  }, [flush_logs]);
+
   const clear_logs = react.useCallback(() => {
-    set_logs([]);
+    // Drop anything still queued so old logs can't reappear after the clear.
+    clearTimeout(flush_timer_ref.current);
+    flush_timer_ref.current = null;
+    pending_ref.current = [];
     group_map_ref.current.clear();
+    logs_ref.current = [];
+    pinned_ref.current = true;
+    last_scroll_top_ref.current = 0;
+    set_logs([]);
     post('clear');
   }, []);
 
@@ -201,15 +231,13 @@ export const Console = () => {
     document.addEventListener('mouseup', on_end);
   }, []);
 
-  react.useEffect(() => {
-    const tick = () => {
-      const el = log_body_ref.current;
-      if (el && pinned_ref.current) el.scrollTop = el.scrollHeight;
-      raf_ref.current = requestAnimationFrame(tick);
-    };
-    raf_ref.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf_ref.current);
-  }, []);
+  // Stick to the bottom once per render (instead of forcing a layout every animation frame).
+  react.useLayoutEffect(() => {
+    const el = log_body_ref.current;
+    if (el && pinned_ref.current) el.scrollTop = el.scrollHeight;
+  }, [visible_logs]);
+
+  react.useEffect(() => () => clearTimeout(flush_timer_ref.current), []);
 
   react.useEffect(() => {
     if (!is_dragging) return;
@@ -288,7 +316,7 @@ export const Console = () => {
               <span className="slabel">No logs yet</span>
               <span>Messages from the runtime will appear here</span>
             </div>
-          ) : logs.map(log => {
+          ) : visible_logs.map(log => {
             const meta = seed_meta[log.type] ?? {};
             return (
               <app_components.LogRow
@@ -299,7 +327,6 @@ export const Console = () => {
                 timestamp={log.timestamp}
                 message={log.message}
                 repeat_count={log.repeat_count}
-                is_hidden={!active_filters.has(log.type)}
               />
             );
           })}
