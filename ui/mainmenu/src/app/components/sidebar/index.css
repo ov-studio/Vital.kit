@@ -48,7 +48,8 @@
   font-weight: 600;
   white-space: nowrap;
   color: var(--white);
-  background: var(--bg6);
+  background: var(--bg12);
+  border: 3px solid var(--bg6);
   border-radius: 4px;
   box-shadow: 0 0 8px var(--k45);
   opacity: 0;
