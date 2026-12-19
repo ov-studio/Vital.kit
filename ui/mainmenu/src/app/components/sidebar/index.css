@@ -56,4 +56,8 @@
   pointer-events: none;
   transition: opacity .12s, transform .12s;
 }
-.nav-btn:hover::after { opacity: 1; transform: translate(0, -50%); }
+.nav-btn:hover::after { 
+  opacity: 1; 
+  transform: translate(0, -50%); 
+  transition-delay: .5s;
+}
