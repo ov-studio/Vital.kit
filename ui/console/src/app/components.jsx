@@ -26,7 +26,7 @@ export const ActionButton = ({ icon, label, on_click }) => (
   />
 );
 
-export const LogText = ({ text, color }) => {
+const LogText = ({ text, color }) => {
   const segments = app_util.parse_segments(text);
   const lightened = color ? rgb_lighten(color, 0.4) : null;
   const code_style = app_util.color_style(lightened, { bg_alpha: 0.025, border_alpha: 0.3 });
