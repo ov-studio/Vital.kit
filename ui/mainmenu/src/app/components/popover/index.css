@@ -16,6 +16,7 @@
   letter-spacing: 0;
   line-height: 1;
   pointer-events: none;
+  background: var(--brand-neon-mid);
 }
 
 .pop-panel {
