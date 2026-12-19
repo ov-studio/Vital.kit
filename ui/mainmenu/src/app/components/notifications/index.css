@@ -20,8 +20,8 @@
 .notif-item-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
 
 .hud .notif .pop-panel .ui-btn { height: auto; }
-.hud .notif .pop-panel .ui-btn--action { gap: 6px; font-size: .78rem; padding: 6px 10px; border-radius: 4px; color: var(--b90); background: var(--b20); }
-.hud .notif .pop-panel .ui-btn--action:hover:not(:disabled) { color: var(--blue); background: var(--b30); }
+.hud .notif .pop-panel .ui-btn--action { gap: 6px; font-size: .78rem; padding: 6px 10px; border-radius: 4px; color: var(--brand-neon-core); background: var(--b20); }
+.hud .notif .pop-panel .ui-btn--action:hover:not(:disabled) { color: var(--white); background: var(--b30); }
 .hud .notif .pop-panel .ui-btn--secondary { gap: 5px; font-size: .64rem; color: var(--text-soft); background: none; }
 .hud .notif .pop-panel .ui-btn--secondary:hover { color: var(--white); background: none; }
 .hud .notif .pop-panel .ui-btn svg { opacity: .8; }
