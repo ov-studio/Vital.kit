@@ -22,13 +22,16 @@
   border-radius: 4px;
   background:
     conic-gradient(from var(--snake-a),
-      transparent 0deg 250deg,
-      color-mix(in srgb, var(--brand-neon-core) 30%, transparent) 300deg,
-      color-mix(in srgb, var(--brand-neon-core) 80%, transparent) 345deg,
+      transparent 0deg 110deg,
+      color-mix(in srgb, var(--brand-neon-core) 6%, transparent) 150deg,
+      color-mix(in srgb, var(--brand-neon-core) 16%, transparent) 195deg,
+      color-mix(in srgb, var(--brand-neon-core) 34%, transparent) 240deg,
+      color-mix(in srgb, var(--brand-neon-core) 58%, transparent) 285deg,
+      color-mix(in srgb, var(--brand-neon-core) 84%, transparent) 330deg,
       var(--brand-neon-core) 359deg,
       transparent 360deg),
     linear-gradient(135deg, var(--blue), var(--b50) 40%, var(--b10) 75%);
-  animation: snakeSpin 5s linear infinite;
+  animation: snakeSpin 10s linear infinite;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
