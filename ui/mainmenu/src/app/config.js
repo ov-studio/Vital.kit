@@ -4,6 +4,7 @@ export const SITE_URL = shared_config.SITE;
 export const NEWS_URL = shared_config.NEWS;
 export const LINKS = [
   { label: 'Documentations', url: shared_config.DOCS    },
+  { label: 'Workspace', url: shared_config.WORKSPACE    },
   { label: 'Community',      url: shared_config.DISCORD },
   { label: 'Donate',         url: shared_config.DONATE  }
 ];
