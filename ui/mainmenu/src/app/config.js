@@ -19,6 +19,23 @@ export const NEWS_SLOTS          = 3;        // fixed rows; missing posts show a
 export const FEATURED_COUNT      = 3;
 export const CARD                = { minWidth: 210, gap: 14, ratio: 3 / 4 };
 
+export const GREETINGS = [
+  'Greetings, {name}',
+  'Welcome back, {name}',
+  'Hey there, {name}',
+  'Good to see you, {name}',
+  'Look who showed up, {name}',
+  'Back for more, {name}?',
+  'Ready when you are, {name}',
+  'Well well well, {name}',
+  'Right on time, {name}',
+  'We missed you, {name}',
+  'Oh, it\'s {name}',
+  'Hello again, {name}',
+  'Make yourself at home, {name}',
+  'Let\'s go, {name}'
+];
+
 export const RESOLUTIONS = [
   [1280, 720],
   [1366, 768],
