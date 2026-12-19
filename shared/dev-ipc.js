@@ -12,7 +12,7 @@
 
 export async function install_dev_ipc_stub() {
   if (import.meta.env.DEV) {
-    new Function(await (await fetch('/kit')).text())();
+    const kit_source = await (await fetch('/kit')).text();
 
     // Dev only: show a connection notice from the console, e.g. __dev_notice('mismatch').
     // Kinds: failed, lost, kicked, mismatch. __dev_notice(null) clears it.
@@ -167,6 +167,9 @@ export async function install_dev_ipc_stub() {
         }
       };
     }
+
+    // Run the game module only AFTER the ipc stub exists: it calls window.ipc.postMessage at load (core/input.js).
+    new Function(kit_source)();
   }
 }
 
