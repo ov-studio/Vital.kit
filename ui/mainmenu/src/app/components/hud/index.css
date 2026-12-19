@@ -63,7 +63,7 @@
 .hud-links .ui-btn {
   font-size: 0.86rem;
   color: var(--text-soft);
-  background: var(--b05);
+  background: var(--b10);
   transition: color .15s, background .15s;
 }
 .hud .hud-links .ui-btn:hover {
