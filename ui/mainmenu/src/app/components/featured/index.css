@@ -223,22 +223,26 @@ div.feat-thumb {
 .feat-meta strong { color: var(--dim); font-weight: 600; }
 
 
+/* ── @properties ── */
+@property --snake-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+
 /* ── @keyframes ── */
 @keyframes dotFill {
   from { transform: scaleX(0) }
   to   { transform: scaleX(1) }
 }
 
-
-/* ── snake border ── */
-@property --snake-a {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
 @keyframes snakeSpin {
   to { --snake-a: 360deg; }
 }
+
+
+/* ── @media ── */
 @media (prefers-reduced-motion: reduce) {
   .hero::before { animation: none; }
 }
