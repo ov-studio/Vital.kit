@@ -16,8 +16,10 @@
   border-color: var(--mm-line-strong);
 }
 
-
-.ui-divider { border-width: 1px; border-color: var(--mm-line); }
+.ui-divider { 
+  border-width: 1px; 
+  border-color: var(--b10); 
+}
 
 
 /* ── @media ── */
