@@ -5,8 +5,11 @@
   border-color: transparent;
   background: var(--b10);
 }
+.slist-filters .ui-filter .ui-filter-btn:hover {
+  color: var(--text-soft);
+}
 .slist-filters .ui-filter .ui-filter-btn.active {
-  background: var(--b40);
+  background: linear-gradient(var(--b40), var(--b40)), var(--bg10);
   color: var(--white)
 }
 .slist-filters .ui-search input {
