@@ -48,15 +48,14 @@
   position: absolute;
   inset: 0;
   z-index: 6;
-  border: 2px solid color-mix(in srgb, var(--blue) 32%, #111111);
-  border-radius: inherit;
+  border: 3px solid color-mix(in srgb, var(--blue) 32%, #111111);
   pointer-events: none;
   transition: border-color .2s;
 }
 .gcard--local::after { border-color: color-mix(in srgb, var(--blue) 50%, #111111); }
 .gcard:hover::after,
 .gcard:focus-within::after,
-.gcard.is-connected::after { border-color: var(--brand-neon-mid); }
+.gcard.is-connected::after { border-color: var(--blue); }
 
 .gcard .ui-card-cover { background: var(--bg3); }
 .gcard .ui-card-cover img {
