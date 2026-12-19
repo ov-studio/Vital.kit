@@ -5,8 +5,6 @@
   --hud: calc(var(--nav-h) * 1.2);
   --mm-item:         linear-gradient(var(--b07), var(--b07)), var(--bg10);
   --mm-item-on:      linear-gradient(var(--b20), var(--b20)), var(--bg10);
-  --mm-line-soft:    var(--b10);
-  --mm-line-strong:  var(--b40);
   --mm-scan:         repeating-linear-gradient(to bottom, hsla(220, 95%, 76%, .022) 0 1px, transparent 1px 3px);
 }
 
