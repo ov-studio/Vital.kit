@@ -79,7 +79,7 @@
   border: none;
   border-radius: 4px;
   color: var(--blue);
-  background: color-mix(in srgb, var(--blue) 22%, transparent);
+  background: color-mix(in srgb, var(--blue) 18%, transparent);
   transition: color .15s, background .15s;
 }
 .hud .ui-icon-btn:hover,
