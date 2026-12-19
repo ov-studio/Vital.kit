@@ -26,6 +26,7 @@ export function Featured({ visible, servers }) {
   return (
     <div className="hero-row">
       <div className="hero">
+        <span className="hero-snake"><i/></span>
         {servers.map((f, i) => (
           <app_pic.Pic key={f.id} src={f.banner} className={`hero-img${i === current ? ' on' : ''}`}/>
         ))}
