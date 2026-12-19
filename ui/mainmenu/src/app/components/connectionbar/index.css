@@ -10,7 +10,7 @@
   flex-shrink: 0;
   padding: 10px 12px;
   border-radius: 4px;
-  background: var(--mm-item);
+  background: linear-gradient(var(--b20), var(--b20)), var(--bg10) !important;
   animation: fadeUp .25s ease;
 }
 .connbar::before {
