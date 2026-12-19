@@ -69,8 +69,8 @@ input[type="text"] { cursor: text; }
   flex-direction: column;
   min-width: 0;
   padding: 14px 14px 16px;
-  border: 2px solid var(--mm-line-soft);
-  border-radius: 4px;
+  border: 3px solid var(--bg6);
+  border-radius: 8px;
   background: linear-gradient(var(--b05), var(--b05)), var(--bg10);
 }
 .play-section--grow,
