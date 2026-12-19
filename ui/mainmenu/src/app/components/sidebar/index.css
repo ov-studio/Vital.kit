@@ -15,7 +15,7 @@
   position: relative;
   width: 46px;
   height: 46px;
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--dark);
   transition: background .15s, color .15s, box-shadow .15s;
 }
