@@ -172,7 +172,7 @@ div.hero-img { filter: none; background: var(--bg3); }
 .feat-item.on::after {
   content: '';
   width: 3px;
-  height: 28px;
+  height: 20px;
   margin-left: auto;
   border-radius: 2px;
   background: var(--blue);
@@ -180,7 +180,6 @@ div.hero-img { filter: none; background: var(--bg3); }
 .feat-item--open {
   justify-content: center;
   gap: 8px;
-  border: 1px solid var(--mm-line-soft);
   background: var(--b05);
   font-family: var(--font-geist), sans-serif;
   font-size: .78rem;
