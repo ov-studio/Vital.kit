@@ -74,6 +74,21 @@
     color-mix(in srgb, var(--bg) 55%, transparent) 62%,
     var(--bg) 100%);
 }
+.gcard .ui-card-scrim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    transparent 14%,
+    color-mix(in srgb, var(--bg) 60%, transparent) 38%,
+    color-mix(in srgb, var(--bg) 88%, transparent) 58%,
+    var(--bg) 82%);
+  transition: opacity .25s ease;
+}
+.gcard:hover .ui-card-scrim::after,
+.gcard:focus-within .ui-card-scrim::after { opacity: 1; }
 
 .gcard .ui-card-top { padding: 10px; }
 .gcard .ui-card-body { padding: 12px 12px 13px; }
