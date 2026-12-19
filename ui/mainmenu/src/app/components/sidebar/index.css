@@ -21,7 +21,7 @@
 }
 .nav-btn:hover { background: var(--b10); color: var(--white); }
 .nav-btn.on { 
-  background: var(--brand-neon-mid); 
+  background: var(--brand-neon-core); 
   color: var(--bg);
 }
 
