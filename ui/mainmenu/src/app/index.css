@@ -79,27 +79,6 @@ input[type="text"] { cursor: text; }
   min-height: 0;
 }
 
-.center-panel::after,
-.play-section::before,
-.app-section::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--blue), var(--blue)) 0 0       / var(--bk) 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 0 0       / 2px var(--bk) no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 0    / var(--bk) 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 0    / 2px var(--bk) no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 0 100%    / var(--bk) 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 0 100%    / 2px var(--bk) no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 100% / var(--bk) 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 100% / 2px var(--bk) no-repeat;
-}
-.center-panel::after { --bk: 22px; opacity: .85; }
-.play-section::before,
-.app-section::before { --bk: 9px; opacity: .55; }
 
 .app-empty {
   display: flex;
@@ -118,7 +97,7 @@ input[type="text"] { cursor: text; }
 }
 .app-empty svg { flex-shrink: 0; }
 .app-empty--fill  { flex: 1; height: 100%; min-height: 120px; }
-.app-empty--boxed { border: 1px solid var(--mm-line-soft); background: var(--b05); }
+.app-empty--boxed { border: 1px solid var(--b10); background: var(--b05); }
 
 
 /* ── @keyframes ── */
