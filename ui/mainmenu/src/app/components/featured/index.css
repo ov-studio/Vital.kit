@@ -18,7 +18,7 @@
   position: absolute;
   inset: 0;
   z-index: 10;
-  padding: 2px;
+  padding: 3px;
   border-radius: 4px;
   background:
     conic-gradient(from var(--snake-a),
