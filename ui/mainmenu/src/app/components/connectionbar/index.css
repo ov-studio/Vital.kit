@@ -10,7 +10,7 @@
   flex-shrink: 0;
   padding: 10px 12px;
   border-radius: 4px;
-  background: linear-gradient(var(--b20), var(--b20)), var(--bg10) !important;
+  background: linear-gradient(color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 30%, transparent)), var(--bg8);
   animation: fadeUp .25s ease;
 }
 .connbar::before {
