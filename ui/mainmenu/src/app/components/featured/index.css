@@ -158,7 +158,7 @@ div.hero-img { filter: none; background: var(--bg3); }
   padding: 10px 12px;
   text-align: left;
   border-radius: 4px;
-  background: linear-gradient(var(--b10), var(--b10)), var(--bg8);
+  background: var(--b05);
   border: none;
   transition: background .14s;
 }
