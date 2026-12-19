@@ -6,6 +6,6 @@
   padding: 14px 18px;
 }
 .setting-row + .setting-row { border-top: 1px solid var(--b10); }
-.setting-name { margin-bottom: 3px; font-size: .86rem; font-weight: 600; color: var(--blue); }
+.setting-name { margin-bottom: 3px; font-size: .86rem; font-weight: 600; color: var(--white); }
 .setting-desc { font-size: .8rem; line-height: 1.4; color: var(--text-soft); }
 .setting-control { display: flex; justify-content: flex-end; width: 220px; flex-shrink: 0; }
