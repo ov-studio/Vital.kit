@@ -51,9 +51,9 @@
 .hud-links {
   display: flex;
   gap: 8px;
-  margin-right: 6px;
-  padding-right: 14px;
-  border-right: 1px solid var(--w08);
+  margin-right: 8px;
+  padding-right: 16px;
+  border-right: 1px solid var(--b10);
 }
 .hud .ui-btn {
   height: var(--ctl);
