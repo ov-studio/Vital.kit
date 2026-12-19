@@ -162,7 +162,7 @@ div.hero-img { filter: none; background: var(--bg3); }
   border: none;
   transition: background .14s;
 }
-.feat-item.on { background: linear-gradient(var(--b30), var(--b30)), var(--bg8); }
+.feat-item.on { background: linear-gradient(var(--b30), var(--b30)), var(--bg10); }
 .feat-item > .feat-thumb,
 .feat-item > .feat-info { opacity: .5; transition: opacity .14s; }
 .feat-item.on > .feat-thumb,
