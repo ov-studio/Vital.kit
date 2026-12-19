@@ -1,3 +1,4 @@
+import * as react                from 'react';
 import * as lucide               from 'lucide-react';
 import * as shared_ui_brand      from '@ui/brand';
 import * as shared_ui_button     from '@ui/button';
@@ -18,13 +19,14 @@ function on_bar_mouse_down(e) {
 export function Hud() {
   const username = app_hooks.useEventState('mainmenu:username', app_events.get_username) || 'Player';
   const updates  = app_hooks.useEventState('mainmenu:update', app_events.get_updates);
+  const [greet] = react.useState(() => app_config.GREETINGS[Math.floor(Math.random() * app_config.GREETINGS.length)].split('{name}'));
 
   return (
     <header className="hud" onMouseDown={on_bar_mouse_down}>
       <div className="hud-logo" data-no-drag>
         <shared_ui_brand.Brand size="xs" variant="logo-only"/>
       </div>
-      <div className="hud-greet">Greetings, <strong>{username}</strong></div>
+      <div className="hud-greet">{greet[0]}<strong>{username}</strong>{greet[1]}</div>
       <nav className="hud-links" data-no-drag>
         {app_config.LINKS.map(({ label, url }) => (
           <shared_ui_button.Button key={label} variant="action" size="lg" onClick={() => app_events.open_url(url)}>
