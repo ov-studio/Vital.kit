@@ -54,6 +54,7 @@
   font-weight: 500;
   color: color-mix(in srgb, var(--text-desc) 50%, transparent);
 }
+.news-item--open::before { display: none; }
 .news-item--open svg { flex-shrink: 0; }
 
 .news-cover {
