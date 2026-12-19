@@ -46,7 +46,6 @@
   justify-content: center;
   gap: 8px;
   padding: 0;
-  border: 1px solid var(--mm-line-soft);
   box-shadow: none;
   background: var(--b05);
   font-family: var(--font-geist), sans-serif;
