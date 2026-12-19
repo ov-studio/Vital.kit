@@ -17,7 +17,7 @@ export function Sidebar({ active, onChange }) {
           key={item.id}
           className={`nav-btn${active === item.id ? ' on' : ''}`}
           icon={item.icon}
-          iconProps={{ size: 19, strokeWidth: 2 }}
+          iconProps={{ size: 20, strokeWidth: 2 }}
           title={item.title}
           onClick={() => onChange(item.id)}
         />
