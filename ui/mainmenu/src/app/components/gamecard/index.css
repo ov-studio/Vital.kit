@@ -225,7 +225,6 @@
   font-weight: 700;
   color: var(--dim);
   background: var(--bg5);
-  border: 1px solid var(--b10);
 }
 
 .gc-badge.ui-badge {

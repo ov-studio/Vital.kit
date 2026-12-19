@@ -96,7 +96,7 @@ input[type="text"] { cursor: text; }
 }
 .app-empty svg { flex-shrink: 0; }
 .app-empty--fill  { flex: 1; height: 100%; min-height: 120px; }
-.app-empty--boxed { border: 1px solid var(--b10); background: var(--b05); }
+.app-empty--boxed { background: var(--b05); }
 
 
 /* ── @keyframes ── */
