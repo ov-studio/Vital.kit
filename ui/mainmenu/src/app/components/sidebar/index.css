@@ -14,27 +14,27 @@
 .nav-btn {
   position: relative;
   width: 50px;
-  height: 50px;
+  height: 49px;
   border-radius: 8px;
   color: var(--dark);
   transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
 }
 .nav-btn:hover { background: var(--b10); color: var(--white); }
-.nav-btn.on { background: var(--selection-bg); border-color: transparent; color: var(--white); }
+.nav-btn.on { background: var(--brand-neon-mid); border-color: transparent; color: var(--bg); }
 
 .nav-btn::before {
   content: '';
   position: absolute;
-  left: -14px;
+  left: -24px;
   top: 50%;
-  width: 4px;
+  width: 12px;
   height: 0;
   transform: translateY(-50%);
-  background: var(--selection-bg);
-  border-radius: 12px;
+  background: var(--brand-neon-mid);
+  border-radius: 100%;
   transition: height .15s;
 }
-.nav-btn.on::before { height: 22px; }
+.nav-btn.on::before { height: 12px; }
 
 .nav-btn::after {
   content: attr(aria-label);
