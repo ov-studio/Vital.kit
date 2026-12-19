@@ -1,19 +1,16 @@
 .slist-filters { display: flex; align-items: flex-end; gap: 2px; }
 .slist-filters .ui-filter { flex: 1; min-width: 0; }
 
-.slist-filters .ui-filter .ui-filter-btn,
+.slist-filters .ui-filter .ui-filter-btn {
+  border-color: transparent;
+  background: var(--b10);
+}
 .slist-filters .ui-filter .ui-filter-btn.active {
-  background: var(--mm-item);
-  border: 2px solid var(--mm-line-soft);
+  background: var(--b40);
+  color: var(--white)
 }
 .slist-filters .ui-search input {
-  background: var(--mm-line-soft);
-}
-
-.slist-filters .ui-filter .ui-filter-btn.active,
-.slist-filters .ui-search input:focus {
-  background: var(--mm-item-on);
-  border-color: var(--mm-line-strong);
+  background: var(--b10);
 }
 
 .ui-divider { 
