@@ -74,7 +74,7 @@ input[type="text"] { cursor: text; }
   padding: 14px 14px 16px;
   border: 2px solid var(--mm-line-soft);
   border-radius: 4px;
-  background: var(--mm-section);
+  background: linear-gradient(var(--b05), var(--b05)), var(--bg10);
 }
 .play-section--grow,
 .app-section {
