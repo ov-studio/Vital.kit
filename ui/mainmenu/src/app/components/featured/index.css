@@ -20,7 +20,16 @@
   z-index: 10;
   padding: 2px;
   border-radius: 4px;
-  background: linear-gradient(135deg, var(--blue), var(--b50) 40%, var(--b10) 75%);
+  /* snake: neon head + fading tail circling on top of the original static gradient border */
+  background:
+    conic-gradient(from var(--snake-a),
+      transparent 0deg 250deg,
+      color-mix(in srgb, var(--brand-neon-core) 30%, transparent) 300deg,
+      color-mix(in srgb, var(--brand-neon-core) 80%, transparent) 345deg,
+      var(--brand-neon-core) 359deg,
+      transparent 360deg),
+    linear-gradient(135deg, var(--blue), var(--b50) 40%, var(--b10) 75%);
+  animation: snakeSpin 5s linear infinite;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -219,4 +228,18 @@ div.feat-thumb {
 @keyframes dotFill {
   from { transform: scaleX(0) }
   to   { transform: scaleX(1) }
+}
+
+
+/* ── snake border ── */
+@property --snake-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes snakeSpin {
+  to { --snake-a: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
 }

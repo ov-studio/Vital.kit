@@ -48,15 +48,43 @@
   position: absolute;
   inset: 0;
   z-index: 6;
-  border: 2px solid color-mix(in srgb, var(--blue) 32%, #111111);
+  padding: 2px;
   border-radius: inherit;
   pointer-events: none;
-  transition: border-color .2s;
+  /* base ring + snake (snake only shows on hover / connected) */
+  background:
+    conic-gradient(from var(--snake-a),
+      transparent 0deg 210deg,
+      color-mix(in srgb, var(--gc-snake) 35%, transparent) 280deg,
+      var(--gc-snake) 345deg,
+      var(--gc-snake-head) 358deg,
+      transparent 360deg),
+    linear-gradient(var(--gc-ring), var(--gc-ring));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: snakeSpin 3.2s linear infinite;
+  transition: --gc-ring .2s, --gc-snake .25s, --gc-snake-head .25s;
 }
-.gcard--local::after { border-color: color-mix(in srgb, var(--blue) 50%, #111111); }
-.gcard:hover::after,
-.gcard:focus-within::after,
-.gcard.is-connected::after { border-color: var(--brand-neon-mid); }
+.gcard {
+  --gc-ring: color-mix(in srgb, var(--blue) 32%, #111111);
+  --gc-snake: transparent;
+  --gc-snake-head: transparent;
+}
+.gcard--local { --gc-ring: color-mix(in srgb, var(--blue) 50%, #111111); }
+.gcard:hover,
+.gcard:focus-within,
+.gcard.is-connected {
+  --gc-ring: color-mix(in srgb, var(--blue) 55%, #111111);
+  --gc-snake: var(--brand-neon-mid);
+  --gc-snake-head: var(--brand-neon-core);
+}
+@property --gc-ring        { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --gc-snake       { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --gc-snake-head  { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .gcard::after { animation: none; }
+}
 
 .gcard .ui-card-cover { background: var(--bg3); }
 .gcard .ui-card-cover img {
