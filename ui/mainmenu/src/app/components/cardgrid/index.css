@@ -1,4 +1,4 @@
-.cgrid-wrap { flex: 1; padding-bottom: 4px; overflow-y: auto; }
+.cgrid-wrap { flex: 1; padding: 8px 12px 6px 2px; overflow-y: auto; }
 .cgrid-wrap--fit { overflow: hidden; }
 
 .cgrid {
