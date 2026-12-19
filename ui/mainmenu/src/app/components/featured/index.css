@@ -20,7 +20,6 @@
   z-index: 10;
   padding: 2px;
   border-radius: 4px;
-  /* snake: neon head + fading tail circling on top of the original static gradient border */
   background:
     conic-gradient(from var(--snake-a),
       transparent 0deg 250deg,
