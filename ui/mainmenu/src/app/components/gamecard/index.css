@@ -7,12 +7,12 @@
   animation: fadeUp .3s ease forwards;
   position: relative;
   box-shadow:
-    1px -1px 0 0 color-mix(in srgb, var(--blue) 24%, var(--bg8)),
-    2px -2px 0 0 color-mix(in srgb, var(--blue) 24%, var(--bg8)),
-    3px -3px 0 0 color-mix(in srgb, var(--blue) 24%, var(--bg8)),
-    4px -4px 0 0 color-mix(in srgb, var(--blue) 24%, var(--bg8)),
-    5px -5px 0 0 color-mix(in srgb, var(--blue) 24%, var(--bg8)),
-    6px -6px 0 0 color-mix(in srgb, var(--blue) 24%, var(--bg8));
+    1px -1px 0 0 color-mix(in srgb, var(--blue) 44%, var(--bg8)),
+    2px -2px 0 0 color-mix(in srgb, var(--blue) 44%, var(--bg8)),
+    3px -3px 0 0 color-mix(in srgb, var(--blue) 44%, var(--bg8)),
+    4px -4px 0 0 color-mix(in srgb, var(--blue) 44%, var(--bg8)),
+    5px -5px 0 0 color-mix(in srgb, var(--blue) 44%, var(--bg8)),
+    6px -6px 0 0 color-mix(in srgb, var(--blue) 44%, var(--bg8));
   transition: translate .15s ease, box-shadow .15s ease;
 }
 .gcard:hover,
@@ -20,21 +20,21 @@
 .gcard.is-connected {
   translate: -2px 2px;
   box-shadow:
-    1px -1px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    2px -2px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    3px -3px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    4px -4px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    5px -5px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    6px -6px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    7px -7px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    8px -8px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8));
+    1px -1px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    2px -2px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    3px -3px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    4px -4px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    5px -5px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    6px -6px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    7px -7px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    8px -8px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8));
 }
 .gcard:active {
   translate: 3px -3px;
   box-shadow:
-    1px -1px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    2px -2px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8)),
-    3px -3px 0 0 color-mix(in srgb, var(--blue) 42%, var(--bg8));
+    1px -1px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    2px -2px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8)),
+    3px -3px 0 0 color-mix(in srgb, var(--blue) 62%, var(--bg8));
 }
 @media (prefers-reduced-motion: reduce) {
   .gcard { transition: none; }
