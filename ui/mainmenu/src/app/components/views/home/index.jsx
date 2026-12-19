@@ -10,14 +10,14 @@ import * as app_cardgrid      from '../../cardgrid/index.jsx';
 import * as app_config        from '../../../config.js';
 import './index.css';
 
-export function ViewPlay({ visible, favs, onToggleFav }) {
+export function ViewHome({ visible, favs, onToggleFav }) {
   const { status, servers } = app_data.useMasterlist();
   const gridRef = react.useRef(null);
   const fitCount = app_cardgrid.useFitCount(gridRef);
   const none = servers.length === 0;
 
   return (
-    <div className="view view-play">
+    <div className="view view-home">
       <app_connectionbar.ConnectionBar/>
 
       <div className="play-top">
