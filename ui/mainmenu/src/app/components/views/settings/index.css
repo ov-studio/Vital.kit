@@ -4,6 +4,7 @@
 .view-body > .ui-panel:last-child { margin-bottom: 0; }
 
 .view-body .ui-panel {
+  background: var(--b10) !important;
   border: 2px solid var(--b10);
   border-radius: 6px;
   overflow: hidden;
