@@ -108,7 +108,7 @@ div.hero-img { filter: none; background: var(--bg3); }
   color: var(--red-light, var(--red, #e5484d));
   background: color-mix(in srgb, var(--red, #e5484d) 30%, var(--bg));
 }
-.hero-viewers { font-size: .78rem; color: var(--text-muted); }
+.hero-viewers { font-size: .78rem; color: var(--text-soft); }
 .hero-viewers strong { color: var(--white); font-weight: 700; }
 
 .hero-dots {
