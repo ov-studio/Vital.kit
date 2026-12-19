@@ -2,7 +2,6 @@
 .connbar-list { display: flex; flex-direction: column; gap: 8px; }
 
 .connbar {
-  --accent: var(--blue);
   position: relative;
   display: flex;
   align-items: center;
@@ -10,7 +9,7 @@
   flex-shrink: 0;
   padding: 10px 12px;
   border-radius: 4px;
-  background: linear-gradient(color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 30%, transparent)), var(--bg8);
+  background: linear-gradient(color-mix(in srgb, var(--brand-neon-mid) 30%, transparent), color-mix(in srgb, var(--brand-neon-mid) 30%, transparent)), var(--bg8);
   animation: fadeUp .25s ease;
 }
 .connbar::before {
@@ -20,7 +19,7 @@
   z-index: 1;
   padding: 3px;
   border-radius: 4px;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, transparent) 40%, transparent 75%);
+  background: linear-gradient(135deg, var(--blue), color-mix(in srgb, var(--blue) 50%, transparent) 40%, transparent 75%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
