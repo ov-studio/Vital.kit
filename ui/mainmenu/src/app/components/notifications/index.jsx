@@ -66,7 +66,7 @@ export function Notifications({ updates }) {
       icon={lucide.Bell}
       title="Notifications"
       label={has ? 'Notifications: updates available' : 'Notifications'}
-      badge={has ? 'NEW' : null}
+      badge={has ? updates.length : null}
       sub={has ? `${updates.length} update${updates.length > 1 ? 's' : ''} available` : 'Nothing new'}
     >
       {has ? (

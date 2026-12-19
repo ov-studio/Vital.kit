@@ -5,9 +5,16 @@
   position: absolute;
   top: -5px;
   right: -6px;
-  padding: 1px 5px;
-  font-size: .56rem;
-  letter-spacing: .06em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: .62rem;
+  letter-spacing: 0;
+  line-height: 1;
   pointer-events: none;
 }
 
