@@ -5,9 +5,6 @@
   cursor: pointer;
   opacity: 0;
   animation: fadeUp .3s ease forwards;
-}
-
-.gcard {
   position: relative;
   box-shadow:
     1px -1px 0 0 color-mix(in srgb, var(--blue) 24%, #111111),
