@@ -24,7 +24,7 @@ export function Hud() {
   return (
     <header className="hud" onMouseDown={on_bar_mouse_down}>
       <div className="hud-logo" data-no-drag>
-        <shared_ui_brand.Brand size="xs" variant="logo-only"/>
+        <shared_ui_brand.Brand size="sm" variant="logo-only"/>
       </div>
       <div className="hud-greet">{greet[0]}<strong>{username}</strong>{greet[1]}</div>
       <nav className="hud-links" data-no-drag>
