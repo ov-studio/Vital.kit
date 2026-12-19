@@ -81,10 +81,10 @@
   opacity: 0;
   pointer-events: none;
   background: linear-gradient(to bottom,
-    transparent 14%,
-    color-mix(in srgb, var(--bg) 60%, transparent) 38%,
-    color-mix(in srgb, var(--bg) 88%, transparent) 58%,
-    var(--bg) 82%);
+    transparent 40%,
+    color-mix(in srgb, var(--bg) 28%, transparent) 62%,
+    color-mix(in srgb, var(--bg) 62%, transparent) 82%,
+    color-mix(in srgb, var(--bg) 92%, transparent) 100%);
   transition: opacity .25s ease;
 }
 .gcard:hover .ui-card-scrim::after,
