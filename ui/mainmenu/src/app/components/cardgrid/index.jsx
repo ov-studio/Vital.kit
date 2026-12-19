@@ -18,8 +18,9 @@ export function useFitCount(ref) {
     if (!el) return;
 
     const compute = () => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
+      const cs = getComputedStyle(el);
+      const w = el.clientWidth  - (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight));
+      const h = el.clientHeight - (parseFloat(cs.paddingTop)  + parseFloat(cs.paddingBottom));
       if (!w || !h) return;
       const cols = Math.max(1, Math.floor((w + app_config.CARD.gap) / (app_config.CARD.minWidth + app_config.CARD.gap)));
       const colWidth  = (w - (cols - 1) * app_config.CARD.gap) / cols;
