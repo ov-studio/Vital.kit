@@ -3,9 +3,6 @@
   --font-rajdhani: 'Rajdhani';
   --font-display: var(--font-rajdhani);
   --hud: calc(var(--nav-h) * 1.2);
-  --mm-chrome:       var(--bg4);
-  --mm-panel:        var(--b30);
-  --mm-section:      linear-gradient(var(--b05), var(--b05)), var(--bg8);
   --mm-item:         linear-gradient(var(--b07), var(--b07)), var(--bg10);
   --mm-item-on:      linear-gradient(var(--b20), var(--b20)), var(--bg10);
   --mm-line:         var(--b20);
