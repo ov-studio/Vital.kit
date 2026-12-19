@@ -25,9 +25,7 @@
   right: 0;
   z-index: 11;
   padding: 8px;
-  background:
-    linear-gradient(color-mix(in srgb, var(--blue) 30%, transparent), color-mix(in srgb, var(--blue) 30%, transparent)),
-    var(--mm-chrome);
+  background: linear-gradient(color-mix(in srgb, var(--blue) 30%, transparent), color-mix(in srgb, var(--blue) 30%, transparent)), var(--bg10);
   border-radius: 4px;
   box-shadow: 0 0 8px var(--k45);
   transform-origin: top right;
