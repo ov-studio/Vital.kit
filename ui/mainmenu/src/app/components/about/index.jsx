@@ -1,7 +1,7 @@
 import * as lucide      from 'lucide-react';
 import * as app_popover from '../popover/index.jsx';
-import * as app_events  from '../../events.js';
-import * as app_hooks   from '../../hooks.js';
+import * as app_events  from '../../core/events.js';
+import * as app_hooks   from '../../core/hooks.js';
 import './index.css';
 
 export function About() {

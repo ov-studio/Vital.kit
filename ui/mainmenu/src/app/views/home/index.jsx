@@ -2,12 +2,12 @@ import * as react             from 'react';
 import * as lucide            from 'lucide-react';
 import * as shared_ui_badge   from '@ui/badge';
 import * as app_empty         from '../../components/empty/index.jsx';
-import * as app_data          from '../../data/index.jsx';
+import * as app_data          from '../../core/data.jsx';
 import * as app_connectionbar from '../../components/connectionbar/index.jsx';
 import * as app_news          from '../../components/news/index.jsx';
 import * as app_featured      from '../../components/featured/index.jsx';
 import * as app_cardgrid      from '../../components/cardgrid/index.jsx';
-import * as app_config        from '../../config.js';
+import * as app_config        from '../../core/config.js';
 import './index.css';
 
 export function ViewHome({ visible, favs, onToggleFav }) {

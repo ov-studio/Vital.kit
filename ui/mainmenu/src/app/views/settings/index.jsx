@@ -5,9 +5,9 @@ import * as shared_ui_panel       from '@ui/panel';
 import * as shared_ui_select      from '@ui/select';
 import * as shared_ui_rangeslider from '@ui/rangeslider';
 import * as app_settingrow        from '../../components/settingrow/index.jsx';
-import * as app_events            from '../../events.js';
-import * as app_config            from '../../config.js';
-import * as app_hooks             from '../../hooks.js';
+import * as app_events            from '../../core/events.js';
+import * as app_config            from '../../core/config.js';
+import * as app_hooks             from '../../core/hooks.js';
 import './index.css';
 
 const SAVED = Object.keys(app_config.SETTING_DEFAULTS).filter(key => !key.startsWith('max_'));

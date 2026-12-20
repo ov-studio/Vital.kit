@@ -7,7 +7,7 @@ Built with Vite and React. The result is a single `build/index.html` loaded by G
 ## Configuration
 
 - `../../../shared/config.js` - domain and site links
-- `app/config.js` - menu options, timings and settings defaults
+- `app/core/config.js` - menu options, timings and settings defaults
 
 ## Local server
 

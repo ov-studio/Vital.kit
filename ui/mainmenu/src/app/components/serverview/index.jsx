@@ -4,7 +4,7 @@ import * as shared_ui_divider from '@ui/divider';
 import * as shared_ui_filter  from '@ui/filter';
 import * as shared_ui_search  from '@ui/search';
 import * as app_empty         from '../empty/index.jsx';
-import * as app_data          from '../../data/index.jsx';
+import * as app_data          from '../../core/data.jsx';
 import * as app_cardgrid      from '../cardgrid/index.jsx';
 import './index.css';
 

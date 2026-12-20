@@ -1,5 +1,5 @@
 import * as shared_ui_badge from '@ui/badge';
-import * as app_hooks      from '../../hooks.js';
+import * as app_hooks      from '../../core/hooks.js';
 import './index.css';
 
 export function Popover({ icon: Icon, title, sub, label = title, badge, className = '', children }) {

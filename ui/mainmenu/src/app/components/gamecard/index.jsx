@@ -6,8 +6,8 @@ import * as shared_ui_button     from '@ui/button';
 import * as shared_ui_card       from '@ui/card';
 import * as shared_ui_iconbutton from '@ui/iconbutton';
 import * as app_pic              from '../pic/index.jsx';
-import * as app_data             from '../../data/index.jsx';
-import * as app_events           from '../../events.js';
+import * as app_data             from '../../core/data.jsx';
+import * as app_events           from '../../core/events.js';
 import './index.css';
 
 export function GameCard({ server, isFav, onToggleFav, style }) {

@@ -1,7 +1,7 @@
 import * as react_dom_client from 'react-dom/client';
 import * as app_mainmenu     from './components/mainmenu/index.jsx';
-import * as app_events       from './events.js';
-import * as app_config       from './config.js';
+import * as app_events       from './core/events.js';
+import * as app_config       from './core/config.js';
 import * as shared_dev_ipc   from '../../../../shared/dev-ipc.js';
 import '../../../../shared/no-drag.js';
 import '../../../../shared/no-tab.js';

@@ -5,9 +5,9 @@ import * as shared_ui_button     from '@ui/button';
 import * as shared_ui_iconbutton from '@ui/iconbutton';
 import * as app_about            from '../about/index.jsx';
 import * as app_notifications    from '../notifications/index.jsx';
-import * as app_events           from '../../events.js';
-import * as app_config           from '../../config.js';
-import * as app_hooks            from '../../hooks.js';
+import * as app_events           from '../../core/events.js';
+import * as app_config           from '../../core/config.js';
+import * as app_hooks            from '../../core/hooks.js';
 import './index.css';
 
 function on_bar_mouse_down(e) {

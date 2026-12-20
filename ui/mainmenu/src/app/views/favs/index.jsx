@@ -1,6 +1,6 @@
 import * as react          from 'react';
 import * as lucide         from 'lucide-react';
-import * as app_data       from '../../data/index.jsx';
+import * as app_data       from '../../core/data.jsx';
 import * as app_serverview from '../../components/serverview/index.jsx';
 
 export function ViewFavs({ favs, onToggleFav }) {

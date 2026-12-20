@@ -3,9 +3,9 @@ import * as lucide           from 'lucide-react';
 import * as shared_ui_button from '@ui/button';
 import * as shared_ui_badge  from '@ui/badge';
 import * as app_pic          from '../pic/index.jsx';
-import * as app_events       from '../../events.js';
-import * as app_config       from '../../config.js';
-import * as app_util         from '../../util.js';
+import * as app_events       from '../../core/events.js';
+import * as app_config       from '../../core/config.js';
+import * as app_util         from '../../core/util.js';
 import './index.css';
 
 const Online = ({ server }) => <><strong>{server.players}</strong>{server.max ? ` / ${server.max}` : ''} online</>;

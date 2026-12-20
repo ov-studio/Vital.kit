@@ -3,9 +3,9 @@ import * as shared_ui_badge      from '@ui/badge';
 import * as shared_ui_button     from '@ui/button';
 import * as shared_ui_iconbutton from '@ui/iconbutton';
 import * as app_pic              from '../pic/index.jsx';
-import * as app_data             from '../../data/index.jsx';
-import * as app_events           from '../../events.js';
-import * as app_hooks            from '../../hooks.js';
+import * as app_data             from '../../core/data.jsx';
+import * as app_events           from '../../core/events.js';
+import * as app_hooks            from '../../core/hooks.js';
 import './index.css';
 
 const STATUS = {

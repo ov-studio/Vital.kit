@@ -2,10 +2,10 @@ import * as react      from 'react';
 import * as lucide     from 'lucide-react';
 import * as app_empty  from '../empty/index.jsx';
 import * as app_pic    from '../pic/index.jsx';
-import * as app_data   from '../../data/index.jsx';
-import * as app_events from '../../events.js';
-import * as app_config from '../../config.js';
-import * as app_util   from '../../util.js';
+import * as app_data   from '../../core/data.jsx';
+import * as app_events from '../../core/events.js';
+import * as app_config from '../../core/config.js';
+import * as app_util   from '../../core/util.js';
 import './index.css';
 
 const tints = new Map();

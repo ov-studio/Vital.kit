@@ -1,7 +1,7 @@
 import * as lucide           from 'lucide-react';
 import * as shared_ui_button from '@ui/button';
 import * as app_popover      from '../popover/index.jsx';
-import * as app_events       from '../../events.js';
+import * as app_events       from '../../core/events.js';
 import './index.css';
 
 const mb = (n) => (n / 1048576).toFixed(1);

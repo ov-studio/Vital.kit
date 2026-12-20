@@ -1,7 +1,7 @@
 import * as app_empty    from '../empty/index.jsx';
 import * as react        from 'react';
 import * as app_gamecard from '../gamecard/index.jsx';
-import * as app_config   from '../../config.js';
+import * as app_config   from '../../core/config.js';
 import './index.css';
 
 const GRID_VARS = {

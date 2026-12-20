@@ -1,7 +1,7 @@
 import * as react                from 'react';
-import * as app_events           from '../../events.js';
-import * as app_data             from '../../data/index.jsx';
-import * as app_hooks            from '../../hooks.js';
+import * as app_events           from '../../core/events.js';
+import * as app_data             from '../../core/data.jsx';
+import * as app_hooks            from '../../core/hooks.js';
 import * as app_hud              from '../hud/index.jsx';
 import * as app_sidebar          from '../sidebar/index.jsx';
 import * as app_connectionbar    from '../connectionbar/index.jsx';
