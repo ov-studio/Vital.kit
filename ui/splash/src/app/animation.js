@@ -63,10 +63,10 @@ export function run() {
     }, 200);
   }, D(DRAW_DONE));
 
-  // ── Exit:
-  //   0. Tell C++ to show mainmenu fullscreen under the splash (before fade).
-  //   1. Curtain fades in to black; logo + scene fade out.
-  //   2. Hold on solid black, then dissolve — mainmenu is already underneath.
+  // ── Exit ──
+  //   0. 'splash:prehide': the host shows the main menu under the splash.
+  //   1. Curtain fades to black while logo and scene fade out.
+  //   2. Hold on black, then dissolve; the main menu is already underneath.
   const EXIT_AT = DRAW_DONE + 200 + config.HOLD_VITAL;
 
   setTimeout(() => {
