@@ -89,7 +89,6 @@
   margin: 0 0 2px;
   font-size: 1.05rem;
   line-height: 1.2;
-  color: var(--brand-neon-core);
   font-weight: 600;
   text-shadow: 0 1px 6px var(--k45);
 }
@@ -116,7 +115,6 @@
   font-size: .72rem;
   line-height: 1.5;
   color: var(--text-soft);
-  display: block;
   white-space: nowrap;
   padding: 0;
   transition: max-height .25s ease, opacity .2s ease, padding .25s ease;
