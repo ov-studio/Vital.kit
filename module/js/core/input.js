@@ -92,12 +92,12 @@ window.addEventListener('wheel', (e) => {
     }));
 });
 
-window.addEventListener('keydown', (e) => {
-    if (!forward_keys() && !forward_bind(e)) return;
-    if (e.repeat) return;
-    const modifier = ["Alt", "Shift", "Control", "Meta"].includes(e.key);
-    window.ipc.postMessage(JSON.stringify({
-        type: '_key_down',
+// Modifier flags are zeroed on modifier keys themselves, so the host sees the key and not its own modifier.
+const MODIFIERS = ["Alt", "Shift", "Control", "Meta"];
+const key_message = (type, e) => {
+    const modifier = MODIFIERS.includes(e.key);
+    return JSON.stringify({
+        type,
         input: !!window.vsdk_forward_input,
         key: e.key,
         code: e.code,
@@ -106,21 +106,16 @@ window.addEventListener('keydown', (e) => {
         ctrl: modifier ? false : e.ctrlKey,
         alt: modifier ? false : e.altKey,
         meta: modifier ? false : e.metaKey
-    }));
+    });
+};
+
+window.addEventListener('keydown', (e) => {
+    if (!forward_keys() && !forward_bind(e)) return;
+    if (e.repeat) return;
+    window.ipc.postMessage(key_message('_key_down', e));
 });
 
 window.addEventListener('keyup', (e) => {
     if (!forward_keys()) return;
-    const modifier = ["Alt", "Shift", "Control", "Meta"].includes(e.key);
-    window.ipc.postMessage(JSON.stringify({
-        type: '_key_up',
-        input: !!window.vsdk_forward_input,
-        key: e.key,
-        code: e.code,
-        keyCode: e.keyCode,
-        shift: modifier ? false : e.shiftKey,
-        ctrl: modifier ? false : e.ctrlKey,
-        alt: modifier ? false : e.altKey,
-        meta: modifier ? false : e.metaKey
-    }));
+    window.ipc.postMessage(key_message('_key_up', e));
 });
