@@ -31,12 +31,12 @@ window.addEventListener('contextmenu', (e) => {
 }, true);
 
 
-// Navigation blocking: the mouse side buttons (back / forward), Alt+Left / Alt+Right and the browser back / forward
-// keys must not walk the webview's history, otherwise the page is swapped for the previous document (the UI vanishes,
-// and comes back without its state).
+// History navigation would swap the page for the previous document (the UI vanishes and
+// returns without its state), so the mouse side buttons, Alt+Left / Alt+Right and the
+// browser back / forward keys are blocked.
 ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'auxclick'].forEach((type) => {
     window.addEventListener(type, (e) => {
-        if (e.button === 3 || e.button === 4) { e.preventDefault(); }
+        if (e.button === 3 || e.button === 4) e.preventDefault();
     }, true);
 });
 
@@ -47,8 +47,8 @@ window.addEventListener('keydown', (e) => {
 }, true);
 
 
-// Last line of defence (the browser may still handle the side buttons natively): keeps the current entry on top of
-// the history, so a back / forward lands on the same page again.
+// Fallback for navigation the browser still handles natively: keeps the current entry on
+// top of the history, so back / forward lands on the same page again.
 try {
     history.replaceState({ vsdk: 0 }, '');
     history.pushState({ vsdk: 1 }, '');
