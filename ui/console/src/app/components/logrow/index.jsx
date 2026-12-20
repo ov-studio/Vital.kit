@@ -1,30 +1,5 @@
-import * as react                from 'react';
-import * as app_util             from './util';
-import * as shared_ui_iconbutton from '../../../../shared/ui/iconbutton/index.jsx';
-
-export const FilterButton = ({ type, label, count, is_active, on_click, color, bg_alpha, border_alpha }) => (
-  <button
-    type="button"
-    className={`filter${is_active ? ' active' : ''}`}
-    data-type={type}
-    onClick={on_click}
-    style={app_util.color_style(color, { bg_alpha, border_alpha })}
-  >
-    {label}
-    {count > 0 && <span className="filter-count"> ({count})</span>}
-  </button>
-);
-
-export const ActionButton = ({ icon, label, on_click, variant }) => (
-  <shared_ui_iconbutton.IconButton
-    className={`action-btn${variant ? ` ${variant}` : ''}`}
-    icon={icon}
-    iconProps={{ size: 14, strokeWidth: 2.2 }}
-    title={label}
-    label={label}
-    onClick={on_click}
-  />
-);
+import * as react    from 'react';
+import * as app_util from '../../core/util.js';
 
 const LogText = ({ text, color }) => {
   const segments = app_util.parse_segments(text);

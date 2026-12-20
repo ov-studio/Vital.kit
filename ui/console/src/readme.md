@@ -6,7 +6,7 @@ Built with Vite and React. The result is a single `build/index.html` loaded by G
 
 ## Configuration
 
-- `app/config.jsx` - default position, log limit and log delay
+- `app/core/config.js` - default position, log limit and log delay
 
 ## Usage
 

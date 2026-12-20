@@ -6,7 +6,7 @@ Built with Vite and vanilla JS. The result is a single `build/index.html` loaded
 
 ## Configuration
 
-- `app/config.js` - animation timings and logo stroke settings
+- `app/core/config.js` - animation timings and logo stroke settings
 
 ## Usage
 

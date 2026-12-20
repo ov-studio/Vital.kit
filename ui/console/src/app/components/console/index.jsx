@@ -1,9 +1,11 @@
 import * as react                from 'react';
 import * as lucide               from 'lucide-react';
-import * as app_config           from './config';
-import * as app_components       from './components';
-import * as shared_ui_badge      from '../../../../shared/ui/badge/index.jsx';
-import * as shared_ui_iconbutton from '../../../../shared/ui/iconbutton/index.jsx';
+import * as shared_ui_badge      from '@ui/badge';
+import * as shared_ui_iconbutton from '@ui/iconbutton';
+import * as app_filterbutton     from '../filterbutton/index.jsx';
+import * as app_actionbutton     from '../actionbutton/index.jsx';
+import * as app_logrow            from '../logrow/index.jsx';
+import * as app_config           from '../../core/config.js';
 
 const post = (action, extra) => ipc.postMessage(JSON.stringify({ action, ...extra }));
 
@@ -279,7 +281,7 @@ export const Console = () => {
         </div>
         <div className="header-bottom">
           <div className="filters">
-            <app_components.FilterButton
+            <app_filterbutton.FilterButton
               type="all"
               label="All"
               count={total_count}
@@ -288,7 +290,7 @@ export const Console = () => {
               color={[220, 226, 240]}
             />
             {level_types.map(type => (
-              <app_components.FilterButton
+              <app_filterbutton.FilterButton
                 key={type}
                 type={type}
                 label={seed_meta[type]?.label ?? type}
@@ -300,8 +302,8 @@ export const Console = () => {
             ))}
           </div>
           <div className="tabbar-actions">
-            <app_components.ActionButton icon={lucide.RotateCcw} label="Reset" on_click={() => set_position(app_config.DEFAULT_POSITION)}/>
-            <app_components.ActionButton icon={lucide.Trash2} label="Clear" variant="red" on_click={clear_logs}/>
+            <app_actionbutton.ActionButton icon={lucide.RotateCcw} label="Reset" on_click={() => set_position(app_config.DEFAULT_POSITION)}/>
+            <app_actionbutton.ActionButton icon={lucide.Trash2} label="Clear" variant="red" on_click={clear_logs}/>
           </div>
         </div>
       </div>
@@ -316,7 +318,7 @@ export const Console = () => {
           ) : visible_logs.map(log => {
             const meta = seed_meta[log.type] ?? {};
             return (
-              <app_components.LogRow
+              <app_logrow.LogRow
                 key={log.id}
                 type={log.type}
                 badge={meta.badge}
