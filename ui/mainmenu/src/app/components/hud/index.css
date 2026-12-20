@@ -52,7 +52,6 @@
 }
 .hud .ui-btn {
   height: var(--ctl);
-  border: none;
   border-radius: 4px;
 }
 .hud-links .ui-btn {
@@ -71,7 +70,6 @@
 .hud .ui-icon-btn {
   width: var(--ctl);
   height: var(--ctl);
-  border: none;
   border-radius: 4px;
   color: var(--blue);
   background: color-mix(in srgb, var(--blue) 18%, transparent);
