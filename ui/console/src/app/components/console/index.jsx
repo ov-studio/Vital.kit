@@ -9,7 +9,7 @@ import * as app_config           from '../../core/config.js';
 
 const post = (action, extra) => ipc.postMessage(JSON.stringify({ action, ...extra }));
 
-export const Console = () => {
+export function Console() {
   const [logs, set_logs] = react.useState([]);
   const [seed_meta, set_seed_meta] = react.useState({});
   const [command_input, set_command_input] = react.useState('');
@@ -360,4 +360,4 @@ export const Console = () => {
       <div className="resize-handle" onMouseDown={handle_resize_start}/>
     </div>
   );
-};
+}

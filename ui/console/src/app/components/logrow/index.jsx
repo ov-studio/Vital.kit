@@ -1,7 +1,7 @@
 import * as react    from 'react';
 import * as app_util from '../../core/util.js';
 
-const LogText = ({ text, color }) => {
+function LogText({ text, color }) {
   const segments = app_util.parse_segments(text);
   const lightened = color ? rgb_lighten(color, 0.4) : null;
   const code_style = app_util.color_style(lightened, { bg_alpha: 0.025, border_alpha: 0.3 });
@@ -12,9 +12,9 @@ const LogText = ({ text, color }) => {
       ? <pre key={i} className="code-pill log-code-block" style={code_style}>{seg.text}</pre>
       : <code key={i} className="code-pill" style={code_style}>{seg.text}</code>;
   });
-};
+}
 
-export const LogRow = react.memo(({ type, badge, color, timestamp, message, repeat_count }) => {
+export const LogRow = react.memo(function LogRow({ type, badge, color, timestamp, message, repeat_count }) {
   const lines = react.useMemo(() => app_util.parse_lines(message), [message]);
   return (
     <div

@@ -20,7 +20,7 @@ if (import.meta.env.DEV) {
       }
     });
 
-    const sample_logs = [
+    const sampleLogs = [
       { mode: 'info',  message: 'Vital.sandbox boot sequence started' },
       { mode: 'debug', message: 'Loaded module `vm_module` with scope `core.thread`' },
       { mode: 'info',  message: 'Resource group `world_assets` ready (12/12)' },
@@ -30,7 +30,7 @@ if (import.meta.env.DEV) {
       { mode: 'info',  message: 'Connected to server as `client_07`' },
     ];
 
-    sample_logs.forEach((log, i) => {
+    sampleLogs.forEach((log, i) => {
       setTimeout(() => shared_dev_ipc.dispatch_dev_message({ action: 'print', ...log }), 300 * (i + 1));
     });
 
@@ -38,16 +38,16 @@ if (import.meta.env.DEV) {
     setTimeout(() => shared_dev_ipc.dispatch_dev_message({ action: 'print', mode: 'warn', message: 'Texture `player_atlas.dds` missing mip levels, falling back to `auto`' }), 2900);
 
     setTimeout(() => {
-      const spam_messages = [
+      const spamMessages = [
         { mode: 'info',  message: 'drawing' },
         { mode: 'debug', message: 'tick: frame update' },
         { mode: 'warn',  message: 'slow frame detected' },
         { mode: 'error', message: 'Failed to bind `event.on` handler:\n> stack overflow in `signal()`\n> at Manager::Sandbox::dispatch' },
       ];
-      let spam_i = 0;
+      let spamIndex = 0;
       setInterval(() => {
-        shared_dev_ipc.dispatch_dev_message({ action: 'print', ...spam_messages[spam_i % spam_messages.length] });
-        spam_i++;
+        shared_dev_ipc.dispatch_dev_message({ action: 'print', ...spamMessages[spamIndex % spamMessages.length] });
+        spamIndex++;
       }, 50);
     }, 2900);
   });
