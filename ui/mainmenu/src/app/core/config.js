@@ -9,14 +9,14 @@ export const LINKS = [
   { label: 'Donate',         url: shared_config.DONATE  }
 ];
 
-export const FADE_MS             = 220;      // menu fade before the host hides the webview
+export const FADE_MS             = 220;
 export const NEWS_REFRESH        = 5 * 60e3;
-export const MASTERLIST_REFRESH  = 15e3;     // until the host sends its own (config/masterlist.json)
-export const LOCAL_SCAN_INTERVAL = 3e3;      // while the Masterlist view is visible
+export const MASTERLIST_REFRESH  = 15e3;
+export const LOCAL_SCAN_INTERVAL = 3e3;
 export const FEATURED_INTERVAL   = 5e3;
 export const LOCAL_HOST          = '127.0.0.1';
 export const NICKNAME_MAX        = 24;
-export const NEWS_SLOTS          = 3;        // fixed rows; missing posts show as open slots
+export const NEWS_SLOTS          = 3;
 export const FEATURED_COUNT      = 3;
 export const CARD                = { minWidth: 210, gap: 14, ratio: 3 / 4 };
 

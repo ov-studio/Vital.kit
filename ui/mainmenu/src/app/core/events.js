@@ -38,9 +38,6 @@ function server_name(ip, port) {
   return text(local?.name);
 }
 
-// Decides whether going back to idle was an error worth telling the user about.
-// The host may say so itself (d.event = 'kicked' | 'lost' | 'failed', d.reason);
-// otherwise it is inferred from the state we were in when the link dropped.
 function drop_notice(prev, next, d) {
   if (manual_drop) return null;
   const event = text(d.event).toLowerCase();
