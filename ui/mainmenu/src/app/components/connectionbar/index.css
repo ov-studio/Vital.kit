@@ -50,7 +50,7 @@
   height: 100%;
   object-fit: cover;
 }
-.connbar-spin { animation: connbarSpin 1s linear infinite; }
+.connbar-spin { animation: spin 1s linear infinite; }
 
 .connbar-info { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
 .connbar-status {
@@ -108,8 +108,4 @@
 @keyframes connbarSlideIn {
   from { opacity: 0; transform: translateX(16px); }
   to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes connbarSpin {
-  to { transform: rotate(360deg); }
 }
