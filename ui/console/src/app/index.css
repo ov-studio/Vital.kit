@@ -2,7 +2,6 @@
   --mm-chrome:      radial-gradient(ellipse 70% 50% at 50% -10%, var(--b10), transparent 70%), var(--bg6);
   --mm-section:     linear-gradient(var(--b05), var(--b05)), var(--bg10);
   --mm-line-soft:   var(--b10);
-  --mm-scan:        repeating-linear-gradient(to bottom, hsla(220, 95%, 76%, .022) 0 1px, transparent 1px 3px);
 }
 
 html,
@@ -27,7 +26,7 @@ body,
   padding: 12px;
   border: 3px solid var(--bg6);
   border-radius: 8px;
-  background: var(--mm-scan), var(--mm-chrome);
+  background: var(--mm-chrome);
   background-origin: border-box;
   box-shadow: 0 12px 40px hsla(0, 0%, 0%, 0.55);
   animation: console-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
