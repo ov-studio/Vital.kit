@@ -5,10 +5,10 @@ import * as app_hooks            from '../../hooks.js';
 import * as app_hud              from '../hud/index.jsx';
 import * as app_sidebar          from '../sidebar/index.jsx';
 import * as app_connectionbar    from '../connectionbar/index.jsx';
-import * as app_views_home       from '../views/home/index.jsx';
-import * as app_views_masterlist from '../views/masterlist/index.jsx';
-import * as app_views_favs       from '../views/favs/index.jsx';
-import * as app_views_settings   from '../views/settings/index.jsx';
+import * as app_views_home       from '../../views/home/index.jsx';
+import * as app_views_masterlist from '../../views/masterlist/index.jsx';
+import * as app_views_favs       from '../../views/favs/index.jsx';
+import * as app_views_settings   from '../../views/settings/index.jsx';
 import './index.css';
 
 const favs_from = (settings) => new Set(Array.isArray(settings?.favorites) ? settings.favorites.filter(id => typeof id === 'string' || typeof id === 'number') : []);
