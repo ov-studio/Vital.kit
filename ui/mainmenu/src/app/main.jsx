@@ -12,7 +12,7 @@ await shared_dev_ipc.install_dev_ipc_stub();
 document.addEventListener('keydown', (e) => {
   const bind = app_events.get_bind();
   if (!bind || e.repeat || e.defaultPrevented) return;
-  if (e.key !== (window.to_key ? window.to_key(bind) : bind)) return;
+  if (e.key !== window.to_key(bind)) return;
   app_events.escape();
 });
 
