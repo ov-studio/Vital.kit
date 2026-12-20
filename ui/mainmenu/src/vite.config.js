@@ -7,8 +7,7 @@ import { fileURLToPath }      from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// shared/ui sits outside this project, so bare imports made from inside it
-// (react, lucide-react, react-icons) would never reach our node_modules. Pin them here.
+// shared/ui sits outside this project, so its bare imports would not find our node_modules; pin them here.
 const shared_deps = ['react', 'react-dom', 'lucide-react', 'react-icons'];
 
 export default vite.defineConfig({
