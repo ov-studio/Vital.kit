@@ -15,11 +15,11 @@ export const FilterButton = ({ type, label, count, is_active, on_click, color, b
   </button>
 );
 
-export const ActionButton = ({ icon, label, on_click }) => (
+export const ActionButton = ({ icon, label, on_click, variant }) => (
   <shared_ui_iconbutton.IconButton
-    className="action-btn"
+    className={`action-btn${variant ? ` ${variant}` : ''}`}
     icon={icon}
-    iconProps={{ size: 13, strokeWidth: 2.6 }}
+    iconProps={{ size: 15, strokeWidth: 2.2 }}
     title={label}
     label={label}
     onClick={on_click}

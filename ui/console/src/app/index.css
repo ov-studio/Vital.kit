@@ -116,7 +116,6 @@ body,
   flex-shrink: 0;
 }
 
-.ui-icon-btn.action-btn,
 .ui-icon-btn.input-send-btn {
   display: inline-flex;
   align-items: center;
@@ -130,12 +129,30 @@ body,
   cursor: pointer;
   transition: color .15s, background .15s, opacity .15s;
 }
-.ui-icon-btn.action-btn { width: 27px; height: 27px; }
-.ui-icon-btn.action-btn:hover,
 .ui-icon-btn.input-send-btn.active {
   color: var(--white);
   background: color-mix(in srgb, var(--blue) 42%, transparent);
 }
+
+/* same look as the main menu HUD buttons (minimize / exit) */
+.ui-icon-btn.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  color: var(--white);
+  background: color-mix(in srgb, var(--blue) 42%, transparent);
+  cursor: pointer;
+  transition: color .15s, background .15s, opacity .15s, transform .15s;
+}
+.ui-icon-btn.action-btn.red { background: color-mix(in srgb, var(--red, #e5484d) 50%, transparent); }
+.ui-icon-btn.action-btn:hover { opacity: .75; }
+.ui-icon-btn.action-btn:active { transform: scale(.94); }
 .ui-icon-btn.action-btn *,
 .ui-icon-btn.input-send-btn * { pointer-events: none; }
 
