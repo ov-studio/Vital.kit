@@ -1,5 +1,4 @@
 :root {
-  --mm-chrome:      radial-gradient(ellipse 70% 50% at 50% -10%, var(--b10), transparent 70%), var(--bg6);
   --mm-section:     linear-gradient(var(--b05), var(--b05)), var(--bg10);
   --mm-line-soft:   var(--b10);
   --mm-scan:        repeating-linear-gradient(to bottom, hsla(220, 95%, 76%, .022) 0 1px, transparent 1px 3px);
@@ -25,32 +24,13 @@ body,
   flex-direction: column;
   gap: 10px;
   padding: 12px;
-  border: 2px solid var(--mm-line-soft);
-  background: var(--mm-scan), var(--mm-chrome);
+  border: 3px solid var(--bg6);
+  border-radius: 8px;
+  background: var(--mm-scan), var(--mm-section);
   background-origin: border-box;
   box-shadow: 0 12px 40px hsla(0, 0%, 0%, 0.55);
   animation: console-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-
-.console::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: 6;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--blue), var(--blue)) 0 0       / 9px 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 0 0       / 2px 9px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 0    / 9px 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 0    / 2px 9px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 0 100%    / 9px 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 0 100%    / 2px 9px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 100% / 9px 2px no-repeat,
-    linear-gradient(var(--blue), var(--blue)) 100% 100% / 2px 9px no-repeat;
-  opacity: .55;
-  transition: opacity .15s;
-}
-.console:has(.resize-handle:hover)::after { opacity: 1; }
 
 .header {
   display: flex;
@@ -113,7 +93,7 @@ body,
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   border-radius: 4px;
   opacity: 0.45;
   cursor: pointer;
@@ -166,7 +146,7 @@ body,
   overflow: hidden;
   border: 3px solid var(--bg6);
   border-radius: 8px;
-  background: var(--mm-section);
+  background: var(--bg6);
 }
 
 .log-body {
