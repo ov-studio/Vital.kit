@@ -161,8 +161,7 @@ body,
   min-height: 0;
   overflow: hidden;
   border-radius: 8px;
-  background: var(--mm-section);
-    background: var(--b05);
+  background: var(--b05);
 }
 
 .log-body {
