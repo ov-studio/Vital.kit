@@ -3,17 +3,14 @@ import * as path   from 'path';
 import * as url    from 'url';
 import * as config from './config.js';
 
-// __dirname here is fixed at Vital.kit/shared/, regardless of which app's
-// vite.config.js imports this — so the manifest path is resolved relative
-// to this file's own location, not the caller's.
+// Resolved from this file, not the importing app's vite.config.js.
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
 // {{token}} placeholders usable in any index.html (values live in shared/config.js).
 const html_tokens = { site: config.SITE, cdn: config.CDN };
 
-// The site's Brand component loads its logo from '/logo/logo.svg' (CSS mask, and the <img> of the neon variant), a path that
-// doesn't resolve inside the game's embedded UI (and a cross-origin mask would need CORS). So the site's own logo.svg is
-// inlined into the component at build time.
+// The site's Brand component loads '/logo/logo.svg', which doesn't resolve inside the game's
+// embedded UI (and a cross-origin CSS mask would need CORS), so the logo is inlined at build time.
 let logo_uri;
 const load_logo_uri = () => logo_uri ??= fetch(`${config.SITE}/logo/logo.svg`)
   .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.text(); })
@@ -29,13 +26,13 @@ export const kit_plugin = () => ({
     catch (err) { this.warn(`brand logo not inlined: ${err.message}`); }
   },
 
-  // Fill {{site}} / {{cdn}} in index.html (dev and build). Unknown tokens are left untouched.
+  // Fills {{site}} / {{cdn}} in index.html; unknown tokens are left as is.
   transformIndexHtml: {
     order: 'pre',
     handler: (html) => html.replace(/\{\{(\w+)\}\}/g, (match, key) => html_tokens[key] ?? match)
   },
 
-  // Dev only: serves the bundled game module so the browser can stub the host.
+  // Dev only: serves the game module (module/js) as one script.
   configureServer(server) {
     server.middlewares.use('/kit', (req, res) => {
       try {
