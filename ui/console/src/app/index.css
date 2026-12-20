@@ -231,7 +231,7 @@ body,
   font-weight: 700;
   letter-spacing: .08em;
   line-height: 16px;
-  text-align: center;
+  text-align: right;
   text-transform: uppercase;
   color: var(--lc);
 }
