@@ -26,7 +26,6 @@ function build(row, id, name, ip) {
     ip,
     port: row.port,
     http_port: Number.isInteger(row.http_port) ? row.http_port : -1,
-    version: text(row.version),
     tags: tag_list(row.tags),
   };
 }
