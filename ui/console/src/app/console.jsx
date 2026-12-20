@@ -333,12 +333,11 @@ export const Console = () => {
       </div>
 
       <div className="input-bar">
-        <div className="console-cmd">
+        <div className="ui-search console-cmd">
           <span className="input-prompt" aria-hidden="true">❯</span>
           <input
             ref={input_ref}
             type="text"
-            className="ui-editbox"
             value={command_input}
             onChange={(e) => set_command_input(e.target.value)}
             placeholder="Enter command or expression…"
