@@ -134,7 +134,6 @@ body,
   background: color-mix(in srgb, var(--blue) 42%, transparent);
 }
 
-/* same look as the main menu HUD buttons (minimize / exit) */
 .ui-icon-btn.action-btn {
   display: inline-flex;
   align-items: center;
