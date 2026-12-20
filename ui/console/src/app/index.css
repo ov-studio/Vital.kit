@@ -198,11 +198,10 @@ body,
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 6px 12px 6px 10px;
-  margin-bottom: 6px;
-  border-left: 2px solid color-mix(in srgb, var(--lc) 60%, transparent);
+  padding: 10px 10px 10px 16px;
+  border-left: 3px solid color-mix(in srgb, var(--lc) 60%, transparent);
   border-radius: 0 4px 4px 0;
-  background: color-mix(in srgb, var(--lc) 4%, transparent);
+  background: color-mix(in srgb, var(--bg) 22%, transparent);
   white-space: pre-wrap;
   word-break: break-word;
   transition: background .08s;
