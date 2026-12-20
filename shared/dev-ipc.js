@@ -1,14 +1,10 @@
-// In production these pages run inside a Godot WebView. Godot injects a
-// global `ipc` object (for outgoing messages) and dispatches a "message"
-// CustomEvent on `document` (for incoming data). Neither exists in a plain
-// browser, so during `npm run dev` this fetches the bundled game module
-// through each app's `/kit` middleware (see shared/kit-plugin.js) and
-// stubs `ipc` so postMessage calls have somewhere to go.
+// In production these pages run inside a Godot WebView, which injects a global `ipc`
+// object (outgoing messages) and dispatches a "message" CustomEvent on `document`
+// (incoming data). Neither exists in a plain browser, so during `npm run dev` this
+// loads the game module from the `/kit` middleware (shared/kit-plugin.js) and stubs `ipc`.
 //
-// Guards internally on import.meta.env.DEV, so callers don't need to wrap
-// this in their own DEV check — Vite statically replaces DEV at every
-// usage site (including inside this shared module) and dead-code-eliminates
-// the unreachable body in production builds. No manual cleanup needed.
+// It checks import.meta.env.DEV itself, so callers need no DEV check of their own;
+// production builds drop the body.
 
 export async function install_dev_ipc_stub() {
   if (import.meta.env.DEV) {
@@ -30,7 +26,7 @@ export async function install_dev_ipc_stub() {
         postMessage(json) {
           const msg = JSON.parse(json);
           console.log('[ipc -> godot]', msg);
-          
+
           // Mirror the host: open_url launches the external browser.
           if (msg.action === 'open_url') window.open(msg.url, '_blank', 'noopener');
 
@@ -38,63 +34,63 @@ export async function install_dev_ipc_stub() {
           if (msg.action === 'masterlist') {
             const mode = new URLSearchParams(location.search).get('masterlist');
             const rows = [
-              { 
-                id: 'a1', 
-                name: 'Dev Server One', 
-                ip: '127.0.0.1', 
-                port: 7777, 
-                http_port: 7778, 
-                players: 12, 
-                max_players: 32, 
-                description: 'Sample row for local UI work.', 
-                tags: ['roleplay', 'racing'], 
-                discord: 'https://discord.gg/', 
+              {
+                id: 'a1',
+                name: 'Dev Server One',
+                ip: '127.0.0.1',
+                port: 7777,
+                http_port: 7778,
+                players: 12,
+                max_players: 32,
+                description: 'Sample row for local UI work.',
+                tags: ['roleplay', 'racing'],
+                discord: 'https://discord.gg/',
                 website: 'https://vital.site',
-                logo: 'https://placehold.co/128x128/2b3a67/ffffff?text=D1', 
-                banner: 'https://wallpapercave.com/wp/wp7402137.jpg' 
+                logo: 'https://placehold.co/128x128/2b3a67/ffffff?text=D1',
+                banner: 'https://wallpapercave.com/wp/wp7402137.jpg'
               },
-              { 
-                id: 'b2', 
-                name: 'Dev Server Two', 
-                ip: '127.0.0.1', 
-                port: 7888, 
-                http_port: 7889, 
-                players: 64, 
-                max_players: 64, 
-                tags: ['sandbox', 'roleplay'], 
-                description: null, 
-                discord: null, 
-                website: null, 
+              {
+                id: 'b2',
+                name: 'Dev Server Two',
+                ip: '127.0.0.1',
+                port: 7888,
+                http_port: 7889,
+                players: 64,
+                max_players: 64,
+                tags: ['sandbox', 'roleplay'],
+                description: null,
+                discord: null,
+                website: null,
                 banner: 'https://kawaiihoshi.com/wp-content/uploads/2023/03/peach-goma-seaside-cafe-desktop-wallpaper-kawaii-hoshi-1536x1047.jpg'
               },
-              { 
-                id: 'c3', 
-                name: 'Dev Server Three', 
-                ip: '127.0.0.1', 
-                port: 7999, 
-                http_port: 7998, 
-                players: 3, 
-                max_players: 16, 
-                tags: ['survival'], 
-                description: 'Banner only, logo falls back.', 
-                discord: null, 
+              {
+                id: 'c3',
+                name: 'Dev Server Three',
+                ip: '127.0.0.1',
+                port: 7999,
+                http_port: 7998,
+                players: 3,
+                max_players: 16,
+                tags: ['survival'],
+                description: 'Banner only, logo falls back.',
+                discord: null,
                 website: null,
-                banner: 'https://img.magnific.com/premium-photo/cute-chibi-animal-with-autumn-pumpkins-glitter-background_1228018-9770.jpg?semt=ais_hybrid&w=740&q=80' 
+                banner: 'https://img.magnific.com/premium-photo/cute-chibi-animal-with-autumn-pumpkins-glitter-background_1228018-9770.jpg?semt=ais_hybrid&w=740&q=80'
               },
-              { 
-                id: 'd4', 
-                name: 'Dev Server Four', 
-                ip: '127.0.0.1', 
-                port: 7555, 
-                http_port: 7556, 
-                players: 1, 
-                max_players: 8, 
-                tags: ['pvp'], 
-                description: 'Images fail to load: falls back to plain colour.', 
-                discord: null, 
+              {
+                id: 'd4',
+                name: 'Dev Server Four',
+                ip: '127.0.0.1',
+                port: 7555,
+                http_port: 7556,
+                players: 1,
+                max_players: 8,
+                tags: ['pvp'],
+                description: 'Images fail to load: falls back to plain colour.',
+                discord: null,
                 website: null,
-                logo: 'https://invalid.invalid/logo.png', 
-                banner: 'https://img.magnific.com/free-photo/cute-cartoon-mushroom-illustration_23-2151700603.jpg?semt=ais_hybrid&w=740&q=80' 
+                logo: 'https://invalid.invalid/logo.png',
+                banner: 'https://img.magnific.com/free-photo/cute-cartoon-mushroom-illustration_23-2151700603.jpg?semt=ais_hybrid&w=740&q=80'
               }
             ];
             setTimeout(() => dispatch_dev_message({ action: 'masterlist', ok: mode !== 'error', servers: mode === 'empty' || mode === 'error' ? [] : rows }), 200);
@@ -126,9 +122,9 @@ export async function install_dev_ipc_stub() {
 
           // Dev only: the host's init push (component versions for Settings > About).
           if (msg.action === 'ready') dispatch_dev_message({ action: 'init', bind: 'Escape', masterlist_refresh: 15 * 1000, versions: [
-            { label: 'Vital.sandbox', value: 'v0.0.0-dev' }, 
-            { label: 'Vital.kit', value: 'v0.8.7' }, 
-            { label: 'Vital.wry', value: 'v0.0.8' }, 
+            { label: 'Vital.sandbox', value: 'v0.0.0-dev' },
+            { label: 'Vital.kit', value: 'v0.8.7' },
+            { label: 'Vital.wry', value: 'v0.0.8' },
             { label: 'Vital.godot', value: '4.7.2-stable' }
           ] });
 
@@ -173,9 +169,8 @@ export async function install_dev_ipc_stub() {
   }
 }
 
-// Dispatches a fake "message" CustomEvent, mirroring what Godot sends for
-// incoming data. Call after install_dev_ipc_stub() to simulate init/print/
-// clear payloads Godot would normally push in.
+// Dispatches a fake "message" CustomEvent, as Godot does for incoming data.
+// Call after install_dev_ipc_stub().
 export function dispatch_dev_message(payload) {
   document.dispatchEvent(new CustomEvent('message', {
     detail: JSON.stringify(payload)
