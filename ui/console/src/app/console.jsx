@@ -287,7 +287,7 @@ export const Console = () => {
               count={total_count}
               is_active={active_filters.size === level_types.length}
               on_click={() => toggle_filter('all')}
-              color={[100, 220, 190]}
+              color={[220, 226, 240]}
             />
             {level_types.map(type => (
               <app_components.FilterButton
@@ -333,11 +333,12 @@ export const Console = () => {
       </div>
 
       <div className="input-bar">
-        <div className="ui-search console-cmd">
+        <div className="console-cmd">
           <span className="input-prompt" aria-hidden="true">❯</span>
           <input
             ref={input_ref}
             type="text"
+            className="ui-editbox"
             value={command_input}
             onChange={(e) => set_command_input(e.target.value)}
             placeholder="Enter command or expression…"
