@@ -4,7 +4,7 @@ import * as shared_ui_badge      from '@ui/badge';
 import * as shared_ui_iconbutton from '@ui/iconbutton';
 import * as app_filterbutton     from '../filterbutton/index.jsx';
 import * as app_actionbutton     from '../actionbutton/index.jsx';
-import * as app_logrow            from '../logrow/index.jsx';
+import * as app_logrow           from '../logrow/index.jsx';
 import * as app_config           from '../../core/config.js';
 
 const post = (action, extra) => ipc.postMessage(JSON.stringify({ action, ...extra }));
@@ -35,7 +35,6 @@ export function Console() {
   const flush_timer_ref = react.useRef(null);
   const log_id_ref = react.useRef(0);
 
-  // add_log only accepts types present in seed_meta, so seed_meta is the full set of levels.
   const level_types = react.useMemo(
     () => Object.keys(seed_meta).sort((a, b) => (seed_meta[a]?.priority ?? 99) - (seed_meta[b]?.priority ?? 99)),
     [seed_meta]
@@ -53,7 +52,6 @@ export function Console() {
     return counts;
   }, [logs, level_types]);
 
-  // Hidden (filtered-out) rows are not rendered at all, instead of staying in the DOM as display:none.
   const visible_logs = react.useMemo(
     () => logs.filter(log => active_filters.has(log.type)),
     [logs, active_filters]
@@ -84,8 +82,6 @@ export function Console() {
     if (e.button === 1 || clicked_scrollbar) pinned_ref.current = false;
   }, []);
 
-  // Incoming logs are queued and applied in ONE state update per flush. A flood of prints
-  // (hundreds per second) therefore costs a single re-render per flush instead of one per log.
   const flush_logs = react.useCallback(() => {
     flush_timer_ref.current = null;
     const batch = pending_ref.current;
@@ -137,12 +133,10 @@ export function Console() {
       message: entry.message,
       ts: entry.timestamp || new Date().toTimeString().slice(0, 8)
     });
-    // setTimeout (not rAF) so logs still flush while the webview is hidden.
     if (flush_timer_ref.current === null) flush_timer_ref.current = setTimeout(flush_logs, 33);
   }, [flush_logs]);
 
   const clear_logs = react.useCallback(() => {
-    // Drop anything still queued so old logs can't reappear after the clear.
     clearTimeout(flush_timer_ref.current);
     flush_timer_ref.current = null;
     pending_ref.current = [];
@@ -232,7 +226,6 @@ export function Console() {
     document.addEventListener('mouseup', on_end);
   }, []);
 
-  // Stick to the bottom once per render (instead of forcing a layout every animation frame).
   react.useLayoutEffect(() => {
     const el = log_body_ref.current;
     if (el && pinned_ref.current) el.scrollTop = el.scrollHeight;
@@ -255,7 +248,6 @@ export function Console() {
     return () => document.removeEventListener('message', handle_message);
   }, [handle_message]);
 
-  // Tells the dev harness (main.jsx) the 'message' listener is attached; nothing listens in production.
   react.useEffect(() => {
     window.dispatchEvent(new Event('console-mounted'));
   }, []);
