@@ -26,7 +26,7 @@ body,
   padding: 12px;
   border: 3px solid var(--bg6);
   border-radius: 8px;
-  background: var(--mm-chrome);
+  background: linear-gradient(var(--b05), var(--b05)), var(--bg10);
   background-origin: border-box;
   box-shadow: 0 12px 40px hsla(0, 0%, 0%, 0.55);
   animation: console-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -160,9 +160,9 @@ body,
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  border: 3px solid var(--bg6);
   border-radius: 8px;
   background: var(--mm-section);
+    background: var(--b05);
 }
 
 .log-body {
@@ -306,7 +306,6 @@ body,
   flex-shrink: 0;
 }
 
-/* the field itself is the site's .ui-editbox (same look as the main menu inputs) */
 .console-cmd {
   position: relative;
   display: flex;
