@@ -1,5 +1,5 @@
-import * as react         from 'react';
-import * as app_data      from '../../core/data.jsx';
+import * as react          from 'react';
+import * as app_data       from '../../core/data.jsx';
 import * as app_serverview from '../../components/serverview/index.jsx';
 
 export function ViewMasterlist({ visible, favs, onToggleFav }) {
