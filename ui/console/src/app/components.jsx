@@ -39,16 +39,15 @@ const LogText = ({ text, color }) => {
   });
 };
 
-export const LogRow = react.memo(({ type, badge, color, timestamp, message, repeat_count, is_hidden }) => {
+export const LogRow = react.memo(({ type, badge, color, timestamp, message, repeat_count }) => {
   const lines = react.useMemo(() => app_util.parse_lines(message), [message]);
-  const is_multiline = lines.length > 1;
   return (
     <div
-      className={`log-row ${type}${is_hidden ? ' hidden' : ''}${is_multiline ? ' log-row-multiline' : ''}`}
-      style={{ color: rgb_to_css(rgb_lighten(color, 0.05)) }}
+      className={`log-row ${type}`}
+      style={{ color: rgb_to_css(rgb_lighten(color, 0.05)), '--lc': rgb_to_css(color) }}
     >
       <span className="log-ts">{timestamp}</span>
-      <span className="log-level" style={{ color: rgb_to_css(color) }}>{badge}</span>
+      <span className="log-level">{badge}</span>
       <div className="log-msg">
         {lines.map((line, i) => (
           <div key={i} className={line.is_quote ? 'log-line log-quote' : 'log-line'}>
