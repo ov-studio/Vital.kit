@@ -253,9 +253,7 @@ export const Console = () => {
     return () => document.removeEventListener('message', handle_message);
   }, [handle_message]);
 
-  // dev-only: signals the test harness (see main.jsx) that it's safe to send
-  // fake events now that the 'message' listener is attached. Fires once on
-  // mount. Harmless in production - nothing listens for it inside Godot.
+  // Tells the dev harness (main.jsx) the 'message' listener is attached; nothing listens in production.
   react.useEffect(() => {
     window.dispatchEvent(new Event('console-mounted'));
   }, []);
