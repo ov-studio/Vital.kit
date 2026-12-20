@@ -197,7 +197,7 @@ body,
   --lh: calc(.8rem * 1.45);
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 4px;
   padding: 10px 10px 10px 16px;
   border-left: 3px solid color-mix(in srgb, var(--lc) 60%, transparent);
   border-radius: 0 4px 4px 0;
@@ -210,18 +210,19 @@ body,
 .log-row:hover { background: color-mix(in srgb, var(--lc) 10%, transparent); }
 
 .log-ts {
-  margin-right: 10px;
+  margin-right: 16px;
   min-width: 58px;
   flex-shrink: 0;
   font-family: 'Geist Mono', 'Geist', monospace;
-  font-size: .7rem;
-  font-weight: 500;
+  font-size: .74rem;
+  font-weight: 700;
   letter-spacing: .04em;
   line-height: var(--lh);
   color: var(--text-faint);
 }
 
 .log-level {
+  margin-right: 18px;
   width: 54px;
   height: 16px;
   margin-top: calc((var(--lh) - 16px) / 2);
