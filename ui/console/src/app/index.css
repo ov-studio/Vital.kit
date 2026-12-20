@@ -1,4 +1,5 @@
 :root {
+  --mm-chrome:      radial-gradient(ellipse 70% 50% at 50% -10%, var(--b10), transparent 70%), var(--bg6);
   --mm-section:     linear-gradient(var(--b05), var(--b05)), var(--bg10);
   --mm-line-soft:   var(--b10);
   --mm-scan:        repeating-linear-gradient(to bottom, hsla(220, 95%, 76%, .022) 0 1px, transparent 1px 3px);
@@ -26,7 +27,7 @@ body,
   padding: 12px;
   border: 3px solid var(--bg6);
   border-radius: 8px;
-  background: var(--mm-scan), var(--mm-section);
+  background: var(--mm-scan), var(--mm-chrome);
   background-origin: border-box;
   box-shadow: 0 12px 40px hsla(0, 0%, 0%, 0.55);
   animation: console-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -140,8 +141,8 @@ body,
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: none;
   border-radius: 4px;
@@ -163,7 +164,7 @@ body,
   overflow: hidden;
   border: 3px solid var(--bg6);
   border-radius: 8px;
-  background: var(--bg6);
+  background: var(--mm-section);
 }
 
 .log-body {
@@ -185,14 +186,14 @@ body,
   gap: 8px;
   min-height: 120px;
   padding: 24px;
-  color: var(--text-faint);
-  font-size: .78rem;
+  color: var(--text-desc);
+  opacity: .5;
+  font-size: .82rem;
   font-weight: 500;
-  letter-spacing: .02em;
 }
 .log-empty .slabel {
   margin-bottom: 0;
-  color: var(--text-faint);
+  color: inherit;
 }
 
 .log-row {
@@ -201,10 +202,10 @@ body,
   align-items: flex-start;
   gap: 12px;
   padding: 6px 12px 6px 10px;
-  margin-bottom: 2px;
-  border-radius: 4px;
+  margin-bottom: 6px;
+  border-left: 2px solid color-mix(in srgb, var(--lc) 60%, transparent);
+  border-radius: 0 4px 4px 0;
   background: color-mix(in srgb, var(--lc) 4%, transparent);
-  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--lc) 60%, transparent);
   white-space: pre-wrap;
   word-break: break-word;
   transition: background .08s;
