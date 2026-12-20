@@ -32,15 +32,14 @@ export function stop_flicker(brand) {
   brand.classList.remove('is-glitch');
 }
 
-export function flash(color = '#fff') {
+export function flash() {
   const f = document.getElementById('flash');
-  f.style.background = color;
   f.style.transition = 'opacity 40ms ease';
   f.style.opacity = 1;
   setTimeout(() => { f.style.transition = 'opacity 600ms ease'; f.style.opacity = 0; }, 45);
 }
 
-export function ripple(cx, cy, color, delay, size = 320) {
+export function ripple(cx, cy, color, delay, size) {
   setTimeout(() => {
     const r = document.createElement('div');
     r.className = 'ripple';
