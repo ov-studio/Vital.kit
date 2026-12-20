@@ -1,6 +1,6 @@
 :root {
-  --mm-chrome:      var(--bg4);
-  --mm-section:     linear-gradient(var(--b05), var(--b05)), var(--bg8);
+  --mm-chrome:      radial-gradient(ellipse 70% 50% at 50% -10%, var(--b10), transparent 70%), var(--bg6);
+  --mm-section:     linear-gradient(var(--b05), var(--b05)), var(--bg10);
   --mm-line-soft:   var(--b10);
   --mm-scan:        repeating-linear-gradient(to bottom, hsla(220, 95%, 76%, .022) 0 1px, transparent 1px 3px);
 }
@@ -113,14 +113,14 @@ body,
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 4px;
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: pointer;
   flex-shrink: 0;
   transition: opacity .15s;
 }
-.filter:hover  { opacity: 0.85; }
+.filter:hover  { opacity: 0.8; }
 .filter.active { opacity: 1; }
 
 .filter-count {
@@ -163,7 +163,9 @@ body,
   display: flex;
   flex: 1;
   min-height: 0;
-  border: 2px solid var(--mm-line-soft);
+  overflow: hidden;
+  border: 3px solid var(--bg6);
+  border-radius: 8px;
   background: var(--mm-section);
 }
 
@@ -171,9 +173,10 @@ body,
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 6px 0;
+  padding: 6px;
 }
 .log-body::-webkit-scrollbar { width: 2px; }
+.log-body::-webkit-scrollbar-button { display: none; }
 .log-body::-webkit-scrollbar-thumb { background: var(--b20); }
 .log-body::-webkit-scrollbar-track { background: transparent; }
 
@@ -196,46 +199,47 @@ body,
 }
 
 .log-row {
+  --lh: calc(.8rem * 1.45);
   display: flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 5px 14px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 6px 12px 6px 10px;
   margin-bottom: 2px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--lc) 4%, transparent);
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--lc) 60%, transparent);
   white-space: pre-wrap;
   word-break: break-word;
   transition: background .08s;
   animation: row-in 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.log-row:hover  { background: var(--b05); }
-.log-row.hidden { display: none; }
-
-.log-row-multiline {
-  align-items: flex-start;
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
+.log-row:hover { background: color-mix(in srgb, var(--lc) 10%, transparent); }
 
 .log-ts {
-  font-family: 'Geist Mono', 'Geist', monospace;
-  font-size: .72rem;
-  font-weight: 600;
-  letter-spacing: .065em;
-  color: var(--text-dim2, var(--text-faint));
-  min-width: 64px;
-  margin-right: 14px;
+  min-width: 58px;
   flex-shrink: 0;
+  font-family: 'Geist Mono', 'Geist', monospace;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: var(--lh);
+  color: var(--text-faint);
 }
 
 .log-level {
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  min-width: 48px;
+  width: 54px;
+  height: 16px;
+  margin-top: calc((var(--lh) - 16px) / 2);
   flex-shrink: 0;
-  text-align: right;
-  margin-right: 16px;
-  opacity: 0.75;
+  border-radius: 4px;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 16px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--lc);
+  background: color-mix(in srgb, var(--lc) 14%, transparent);
 }
 
 .log-msg {
@@ -251,7 +255,7 @@ body,
 }
 
 .badge {
-  margin-left: 10px;
+  margin-left: 4px;
   padding: 1px 6px;
   font-size: .58rem;
   font-weight: 800;
@@ -280,6 +284,7 @@ body,
   font-family: 'Geist Mono', 'Geist', monospace;
   font-size: 0.9em;
   font-weight: 500;
+  line-height: 1;
   border: 1px solid transparent;
 }
 
@@ -299,20 +304,24 @@ body,
 
 .input-bar {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   padding: 0;
   gap: 8px;
   flex-shrink: 0;
 }
 
+/* the field itself is the site's .ui-editbox (same look as the main menu inputs) */
 .console-cmd {
+  position: relative;
+  display: flex;
   flex: 1;
   min-width: 0;
-  width: auto;
 }
 .console-cmd .input-prompt {
   position: absolute;
-  left: 12px;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--blue);
   font-family: 'Geist Mono', 'Geist', monospace;
   font-size: .85rem;
@@ -320,23 +329,10 @@ body,
   pointer-events: none;
   z-index: 1;
 }
-.console-cmd input {
-  width: 100%;
-  flex: 1;
-  height: 34px;
-  padding: 0 12px 0 30px;
-  font-weight: 400;
-  color: var(--white);
-  border: none;
-  border-radius: 4px;
-  background: var(--b10);
-  transition: background .15s;
-}
-.console-cmd input:focus { background: var(--b20); }
+.console-cmd .ui-editbox { padding-left: 32px; }
 
 .ui-icon-btn.input-send-btn {
-  width: 38px;
-  height: 34px;
+  width: 42px;
   opacity: 0.6;
   cursor: default;
 }
