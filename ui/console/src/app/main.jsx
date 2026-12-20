@@ -1,10 +1,9 @@
-import * as react          from 'react-dom/client';
-import * as app_console    from './console.jsx';
-import * as shared_dev_ipc from '../../../../shared/dev-ipc.js';
+import * as react_dom_client from 'react-dom/client';
+import * as app_console      from './console.jsx';
+import * as shared_dev_ipc   from '../../../../shared/dev-ipc.js';
 import '../../../../shared/no-drag.js';
 import '../../../../shared/no-tab.js';
 import './index.css';
-
 
 if (import.meta.env.DEV) {
   await shared_dev_ipc.install_dev_ipc_stub();
@@ -54,6 +53,5 @@ if (import.meta.env.DEV) {
   });
 }
 
-
-const root = react.createRoot(document.getElementById('root'));
+const root = react_dom_client.createRoot(document.getElementById('root'));
 root.render(<app_console.Console/>);
